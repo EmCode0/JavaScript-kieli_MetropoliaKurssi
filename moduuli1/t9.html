@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="t2.js"></script>
+</head>
+<body>
+    <h1>Number probability</h1>
+    <h2 id="target"></h2>
+        <script>
+        let dicenumber = Number(prompt("Type a dice number: "))
+        let eyenumber = Number(prompt("Type a eye number: "))
+        let count = 0
+        for (let round = 0; round < 10000; round++) {
+            let sum = 0;
+            for (let i = 0; i < dicenumber; i++) {
+                sum+=Math.floor(Math.random() * 6) + 1
+            }
+            if (sum === eyenumber) {
+                count++
+            }
+
+        }
+            let probability = count / 10000 * 100;
+            probability = probability.toFixed(2);
+            document.querySelector('#target').innerHTML = 'Probability to get sum ' + eyenumber + ' with ' + dicenumber + ' dice is ' + probability + '%';
+    </script>
+</body>2
+</html>
