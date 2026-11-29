@@ -93,3 +93,29 @@ const picArray = [
 ];
 
 // add your code here
+let section = document.querySelector("section")
+
+for (const pic of picArray) {
+  const article = document.createElement("article");
+  article.classList.add("card");
+
+  const h2 = document.createElement("h2");
+  h2.textContent = pic.title;
+
+  const figure = document.createElement("figure");
+
+  const img = document.createElement("img");
+  img.src = pic.image.medium;
+  img.alt = pic.title;
+
+  const figcaption = document.createElement("figcaption");
+  figcaption.textContent = pic.caption;
+
+  const p = document.createElement("p");
+  p.textContent = pic.description;
+
+  figure.append(img, figcaption);      
+  article.append(h2, figure, p);       
+  section.appendChild(article);        
+}
+
